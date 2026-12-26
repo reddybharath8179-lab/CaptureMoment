@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photographers</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Available Photographers</h1>
+
+    {% for photographer in photographers %}
+
+        <div class="photographer">
+
+            <h2>{{ photographer.name }}</h2>
+
+            <p>{{ photographer.specialization }}</p>
+
+            <p>Price: {{ photographer.price }}</p>
+
+            <a href="{{ url_for('booking',
+                photographer_id=photographer.photographer_id) }}">
+                Book Photographer
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <p>No photographers available.</p>
+
+    {% endfor %}
+
+</body>
+</html>

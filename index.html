@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}CaptureMoments | Share Your Story{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">YOUR WORLD. YOUR STORIES.</span>
+
+        <h1>
+            Every moment<br>
+            deserves to be <span>remembered.</span>
+        </h1>
+
+        <p>
+            A beautiful place to capture, share and explore
+            life's unforgettable moments.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a href="#upload-section" class="primary-button">
+                Share a Moment →
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="primary-button">
+                Get Started →
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+{% if session.get('user_id') %}
+<section class="upload-section" id="upload-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">CREATE SOMETHING BEAUTIFUL</span>
+        <h2>Share your moment</h2>
+        <p>Upload a photograph and tell its story.</p>
+    </div>
+
+    <form action="{{ url_for('upload') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="upload-card">
+
+        <label for="photo" class="file-label">
+            <span class="upload-icon">＋</span>
+            <strong>Choose your photograph</strong>
+            <small>PNG, JPG, JPEG or WEBP · Maximum 5 MB</small>
+        </label>
+
+        <input type="file"
+               name="photo"
+               id="photo"
+               accept=".png,.jpg,.jpeg,.webp"
+               required>
+
+        <input type="text"
+               name="caption"
+               maxlength="200"
+               placeholder="Write a caption for your moment...">
+
+        <button type="submit" class="primary-button">
+            Upload Moment →
+        </button>
+    </form>
+</section>
+{% endif %}
+
+<section class="gallery-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">THE COMMUNITY GALLERY</span>
+        <h2>Moments worth remembering.</h2>
+        <p>Explore beautiful memories shared by our community.</p>
+    </div>
+
+    <div class="gallery">
+        {% for photo in photos %}
+
+        <div class="photo-card">
+            <img
+                src="{{ url_for('static', filename='uploads/' + photo.filename) }}"
+                alt="{{ photo.caption or 'Shared photograph' }}"
+            >
+
+            <div class="photo-info">
+                <p>{{ photo.caption or 'A beautiful moment.' }}</p>
+                <span>Shared by {{ photo.username }}</span>
+            </div>
+        </div>
+
+        {% else %}
+
+        <div class="empty-gallery">
+            <div class="empty-icon">◎</div>
+            <h3>No moments yet</h3>
+            <p>Be the first to share a beautiful photograph.</p>
+        </div>
+
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

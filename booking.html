@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photographer Booking</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Book Photographer</h1>
+
+    <p>Photographer ID: {{ photographer_id }}</p>
+
+    <form method="POST">
+
+        <input type="text" name="booking_id"
+               placeholder="Enter Booking ID" required>
+
+        <input type="date" name="date" required>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+</body>
+</html>
